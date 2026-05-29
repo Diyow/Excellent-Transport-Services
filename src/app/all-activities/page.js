@@ -1,6 +1,5 @@
 'use client'
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { activities, getActivitiesByCategory } from '../data/activitiesData';
@@ -19,38 +18,17 @@ export default function AllActivities() {
     { id: 'highlighted', name: 'Popular Activities' }
   ];
 
-  // Filter activities based on active filter
+  // Compute filtered activities directly (no useEffect needed)
   const filteredActivities = getActivitiesByCategory(activeFilter);
-  
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
 
   return (
     <div className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="text-center mb-16"
-      >
+      <div className="text-center mb-16">
         <h1 className="text-5xl mt-12 font-bold text-slate-800 mb-4">Exclusive Bali Experiences</h1>
         <p className="text-lg text-slate-600 max-w-3xl mx-auto">
           Discover the most exciting and memorable activities Bali has to offer. From thrilling adventures to serene nature experiences, there&apos;s something for everyone.
         </p>
-      </motion.div>
+      </div>
 
       {/* Filter Buttons */}
       <div className="flex flex-wrap justify-center gap-4 mb-12">
@@ -70,16 +48,10 @@ export default function AllActivities() {
       </div>
 
       {/* Activities Grid */}
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredActivities.map((activity) => (
-          <motion.div
+          <div
             key={activity.name}
-            variants={itemVariants}
             className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col h-full group"
           >
             <Link href={`/all-activities/${activity.slug}`} className="block relative h-64 overflow-hidden">
@@ -107,7 +79,7 @@ export default function AllActivities() {
                   From {formatCurrency(convertAmount(activity.price || 0, CURRENCIES.IDR, currency), currency)}
                 </span>
                 <span className="text-xs text-gray-500 self-end mb-1">per person</span>
-                <Link 
+                <Link
                   href={`/all-activities/${activity.slug}`}
                   className="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors duration-200 w-full sm:w-auto text-center"
                   aria-label={`View details for ${activity.name}`}
@@ -116,9 +88,9 @@ export default function AllActivities() {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

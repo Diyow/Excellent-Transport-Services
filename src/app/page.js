@@ -1,4 +1,3 @@
-'use client'
 import Hero from "./components/Hero";
 import TourPackages from "./components/TourPackages";
 import TestimonyGallery from "./components/TestimonyGallery";

@@ -1,5 +1,5 @@
 'use client'
-import { motion } from "framer-motion";
+
 import { useState } from "react";
 
 export default function Contact() {
@@ -35,33 +35,17 @@ export default function Contact() {
     <section id="contact" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl font-bold text-teal-800 mb-4"
-          >
+          <h2 className="text-4xl font-bold text-teal-800 mb-4">
             Contact Us
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-teal-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-lg text-teal-600 max-w-2xl mx-auto">
             Have questions about our tours? We&apos;re here to help! Get in touch with us.
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="bg-white rounded-2xl p-8 shadow-lg"
-          >
+          <div className="bg-white rounded-2xl p-8 shadow-lg">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-teal-700 mb-1">
@@ -130,15 +114,10 @@ export default function Contact() {
                 Send Message
               </button>
             </form>
-          </motion.div>
+          </div>
 
           {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
+          <div className="space-y-8">
             <div className="bg-teal-50 rounded-2xl p-8">
               <h3 className="text-2xl font-bold text-teal-800 mb-6">Get in Touch</h3>
               <div className="space-y-4">
@@ -209,7 +188,7 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

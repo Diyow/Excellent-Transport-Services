@@ -1,18 +1,9 @@
 import Image from "next/image";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { getPackagesByCategory } from "../data/packagesData";
-import { useCurrency, CURRENCIES } from "../context/CurrencyContext";
+import PriceDisplay from "./PriceDisplay";
 
 export default function TourPackages() {
-  const { currency, convertAmount, formatCurrency } = useCurrency();
-  const handleWhatsAppClick = (packageName) => {
-    const phoneNumber = "62895421657803";
-    const message = `Hi, I'm interested in booking the ${packageName} package. Can you help me with more information?`;
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
-  };
-
   // Use real data and slice the first three highlighted ones
   const allPackages = getPackagesByCategory('full-day');
 
@@ -23,34 +14,18 @@ export default function TourPackages() {
     <section id="packages" className="py-16 sm:py-20 bg-gradient-to-b from-white to-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 sm:mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl sm:text-4xl font-bold text-slate-600 mb-3 sm:mb-4"
-          >
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-600 mb-3 sm:mb-4">
             Bali Tour Packages
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-base sm:text-lg text-slate-500 max-w-2xl mx-auto px-4 sm:px-0"
-          >
+          </h2>
+          <p className="text-base sm:text-lg text-slate-500 max-w-2xl mx-auto px-4 sm:px-0">
             Choose from our carefully curated selection of Bali experiences, designed to give you the perfect blend of adventure, culture, and relaxation.
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {highlightedPackages.map((pkg, idx) => (
-            <motion.div
+            <div
               key={pkg.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.15, duration: 0.6 }}
-              whileHover={{ y: -5 }}
               className="bg-white rounded-2xl shadow-lg overflow-hidden group h-full flex flex-col"
             >
               <Link href={`/all-packages/${pkg.slug}`} className="block h-56 sm:h-64 w-full relative">
@@ -86,7 +61,7 @@ export default function TourPackages() {
                 <p className="text-slate-600 mb-4 text-sm sm:text-base">{pkg.description}</p>
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-0 mt-auto">
                   <span className="text-xl sm:text-2xl font-bold text-slate-700">
-                    From {formatCurrency(convertAmount(pkg.basePriceIDR || parseInt((pkg.price || '').replace(/[^0-9]/g, '')) || 0, CURRENCIES.IDR, currency), currency)}
+                    <PriceDisplay basePrice={pkg.basePriceIDR || parseInt((pkg.price || '').replace(/[^0-9]/g, '')) || 0} />
                   </span>
                   <span className="text-xs text-gray-500 self-end mb-1">per package</span>
                   <Link
@@ -98,7 +73,7 @@ export default function TourPackages() {
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

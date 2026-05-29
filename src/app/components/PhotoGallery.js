@@ -1,5 +1,5 @@
 'use client'
-import { motion } from "framer-motion";
+
 import Image from "next/image";
 import { useState } from "react";
 
@@ -45,23 +45,12 @@ export default function PhotoGallery() {
     <section id="gallery" className="py-20 bg-gradient-to-b from-white to-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl font-bold text-slate-800 mb-4"
-          >
+          <h2 className="text-4xl font-bold text-slate-800 mb-4">
             Photo Gallery
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-slate-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             Explore the beauty of Bali through our curated collection of stunning photographs.
-          </motion.p>
+          </p>
         </div>
 
         {/* Category Filter */}
@@ -79,12 +68,8 @@ export default function PhotoGallery() {
         {/* Image Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {images.map((image, index) => (
-            <motion.div
+            <div
               key={image.alt}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="relative aspect-square rounded-xl overflow-hidden cursor-pointer group"
               onClick={() => setSelectedImage(image)}
             >
@@ -98,7 +83,7 @@ export default function PhotoGallery() {
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                 <span className="text-white font-medium">{image.alt}</span>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

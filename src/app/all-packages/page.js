@@ -1,6 +1,5 @@
 'use client'
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { tourPackages, getPackagesByCategory } from '../data/packagesData';
@@ -10,7 +9,7 @@ export default function AllPackages() {
   const { currency, convertAmount, formatCurrency } = useCurrency();
   const [activeFilter, setActiveFilter] = useState('all');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [filteredPackages, setFilteredPackages] = useState(tourPackages);
+
 
   // Handle scroll for sticky filter bar on mobile
   useEffect(() => {
@@ -22,29 +21,18 @@ export default function AllPackages() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Update filtered packages when filter changes
-  useEffect(() => {
-    setFilteredPackages(getPackagesByCategory(activeFilter));
-  }, [activeFilter]);
+  // Compute filtered packages directly (no useEffect needed)
+  const filteredPackages = getPackagesByCategory(activeFilter);
 
   return (
     <div className="min-h-screen py-12 sm:py-20 bg-gradient-to-br from-slate-50 to-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h1 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-3xl sm:text-4xl font-bold text-center text-slate-800 mb-3 sm:mb-4"
-        >
+        <h1 className="text-3xl sm:text-4xl font-bold text-center text-slate-800 mb-3 sm:mb-4">
           Our Bali Tour Packages
-        </motion.h1>
-        <motion.p 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="text-base sm:text-lg text-center text-slate-600 max-w-3xl mx-auto mb-8 sm:mb-12 px-4 sm:px-0"
-        >
+        </h1>
+        <p className="text-base sm:text-lg text-center text-slate-600 max-w-3xl mx-auto mb-8 sm:mb-12 px-4 sm:px-0">
           Explore our full range of tour packages designed to showcase the best of Bali&apos;s culture, nature, and attractions.
-        </motion.p>
+        </p>
 
         {/* Filter buttons - sticky on mobile */}
         <div
@@ -84,11 +72,8 @@ export default function AllPackages() {
         {/* Packages grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredPackages.map((pkg, idx) => (
-            <motion.div
+            <div
               key={pkg.name}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: Math.min(idx * 0.05, 0.5), duration: 0.5 }}
               className={`bg-white rounded-2xl shadow-lg overflow-hidden group h-full flex flex-col ${pkg.status === 'on hold' ? 'opacity-70' : ''}`}
             >
               <Link href={`/all-packages/${pkg.slug}`} className="block h-52 sm:h-64 w-full relative">
@@ -147,7 +132,7 @@ export default function AllPackages() {
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
         

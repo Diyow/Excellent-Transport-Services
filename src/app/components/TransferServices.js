@@ -1,18 +1,10 @@
-import { motion } from "framer-motion";
-import { useCurrency, CURRENCIES } from "../context/CurrencyContext";
+import PriceDisplay from "./PriceDisplay";
 
 export default function TransferServices() {
-  const { currency, convertAmount, formatCurrency } = useCurrency();
   const DISCOUNT_IDR = 50000; // Display-only discount applied to shown prices
-  const handleWhatsAppClick = () => {
-    const phoneNumber = "62895421657803";
-    const message =
-      "Hi, I'm interested in booking a Transfer Service. Can you help me with more information?";
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-    window.open(whatsappUrl, "_blank");
-  };
+  const phoneNumber = "62895421657803";
+  const transferMessage = "Hi, I'm interested in booking a Transfer Service. Can you help me with more information?";
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(transferMessage)}`;
 
   // Airport transfer pricing data
   const transferPricing = [
@@ -44,12 +36,7 @@ export default function TransferServices() {
       className="py-20 bg-gradient-to-b from-blue-100 to-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-slate-800 mb-4">
             Airport & Hotel Transfer Services
           </h2>
@@ -58,17 +45,11 @@ export default function TransferServices() {
             International Airport and your accommodation with our reliable
             transfer services.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch mb-16">
           {/* Airport Transfer */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="bg-white rounded-2xl overflow-hidden shadow-lg p-6 md:p-8 flex flex-col"
-          >
+          <div className="bg-white rounded-2xl overflow-hidden shadow-lg p-6 md:p-8 flex flex-col">
             <div className="flex items-center mb-6">
               <div className="bg-blue-100 p-3 rounded-full mr-4">
                 <svg
@@ -203,15 +184,10 @@ export default function TransferServices() {
                 custom quote.
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Hotel Transfer */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className="bg-white rounded-2xl overflow-hidden shadow-lg p-6 md:p-8 flex flex-col"
+          <div className="bg-white rounded-2xl overflow-hidden shadow-lg p-6 md:p-8 flex flex-col"
           >
             <div className="flex items-center mb-6">
               <div className="bg-blue-100 p-3 rounded-full mr-4">
@@ -346,16 +322,11 @@ export default function TransferServices() {
                 your specific journey.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Pricing Table */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
-          className="bg-white rounded-2xl overflow-hidden shadow-lg"
+        <div className="bg-white rounded-2xl overflow-hidden shadow-lg"
         >
           <div className="p-6 bg-blue-600 text-white">
             <h3 className="text-2xl font-bold">Airport Transfer Pricing</h3>
@@ -385,36 +356,10 @@ export default function TransferServices() {
                       {item.destination}
                     </td>
                     <td className="px-6 py-4 text-slate-700">
-                      <div className="flex flex-col">
-                        <span className="text-sm text-gray-400 line-through">
-                          {formatCurrency(
-                            convertAmount(Number(item.oneWay || 0), CURRENCIES.IDR, currency),
-                            currency
-                          )}
-                        </span>
-                        <span className="text-lg font-bold text-green-600 inline-block px-2 py-1 rounded">
-                          {formatCurrency(
-                            convertAmount(Math.max(0, Number(item.oneWay || 0) - DISCOUNT_IDR), CURRENCIES.IDR, currency),
-                            currency
-                          )}
-                        </span>
-                      </div>
+                      <PriceDisplay originalPrice={Number(item.oneWay || 0)} discountAmount={DISCOUNT_IDR} />
                     </td>
                     <td className="px-6 py-4 text-slate-700">
-                      <div className="flex flex-col">
-                        <span className="text-sm text-gray-400 line-through">
-                          {formatCurrency(
-                            convertAmount(Number(item.return || 0), CURRENCIES.IDR, currency),
-                            currency
-                          )}
-                        </span>
-                        <span className="text-lg font-bold text-green-600 inline-block px-2 py-1 rounded">
-                          {formatCurrency(
-                            convertAmount(Math.max(0, Number(item.return || 0) - DISCOUNT_IDR), CURRENCIES.IDR, currency),
-                            currency
-                          )}
-                        </span>
-                      </div>
+                      <PriceDisplay originalPrice={Number(item.return || 0)} discountAmount={DISCOUNT_IDR} />
                     </td>
                   </tr>
                 ))}
@@ -439,16 +384,18 @@ export default function TransferServices() {
               between locations. Please contact us for a personalized quote.
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* CTA Button */}
         <div className="mt-12 text-center">
-          <button
-            onClick={handleWhatsAppClick}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-200"
           >
             Book Your Transfer
-          </button>
+          </a>
         </div>
       </div>
     </section>

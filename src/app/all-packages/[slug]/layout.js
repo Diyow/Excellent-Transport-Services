@@ -8,12 +8,13 @@ export default function Layout({ children }) {
   return children;
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://extransportservice.com/';
-  const pkg = tourPackages.find((p) => p.slug === params.slug);
+  const pkg = tourPackages.find((p) => p.slug === resolvedParams.slug);
   const title = pkg ? `${pkg.name} | Excellent Transport Service` : `Tour Package | Excellent Transport Service`;
   const description = pkg ? pkg.description : 'Discover our Bali tour packages with private transport and curated experiences.';
-  const canonical = `${site}/all-packages/${params.slug}`;
+  const canonical = `${site}/all-packages/${resolvedParams.slug}`;
 
   return {
     title,

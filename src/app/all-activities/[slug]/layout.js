@@ -8,12 +8,13 @@ export default function Layout({ children }) {
   return children;
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://extransportservice.com/';
-  const act = activities.find((a) => a.slug === params.slug);
+  const act = activities.find((a) => a.slug === resolvedParams.slug);
   const title = act ? `${act.name} | Excellent Transport Service` : `Activity | Excellent Transport Service`;
   const description = act ? act.description : 'Explore Bali activities with private transport and local guidance.';
-  const canonical = `${site}/all-activities/${params.slug}`;
+  const canonical = `${site}/all-activities/${resolvedParams.slug}`;
 
   return {
     title,

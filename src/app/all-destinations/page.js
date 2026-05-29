@@ -1,57 +1,30 @@
 'use client'
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { destinations, getDestinationsByCategory } from '../data/destinationsData';
 
 export default function AllDestinations() {
   const [activeFilter, setActiveFilter] = useState('all');
-  const [filteredDestinations, setFilteredDestinations] = useState(destinations);
 
-  // Update filtered destinations when filter changes
-  useEffect(() => {
-    setFilteredDestinations(getDestinationsByCategory(activeFilter));
-  }, [activeFilter]);
-
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
+  // Compute filtered destinations directly (no useEffect needed)
+  const filteredDestinations = getDestinationsByCategory(activeFilter);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100">
       <div className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <h1 className="text-5xl mt-12 font-bold text-slate-800 mb-4">Explore Bali Destinations</h1>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto">
             Discover the beauty and diversity of Bali&apos;s most enchanting locations, from pristine beaches to cultural landmarks and natural wonders.
           </p>
-        </motion.div>
+        </div>
 
         {/* Filter buttons */}
         <div className="flex flex-wrap justify-center gap-4 mb-12">
           {['all', 'highlight', 'beach', 'culture', 'nature'].map((filter) => (
-            <motion.button
+            <button
               key={filter}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
               onClick={() => setActiveFilter(filter)}
               className={`px-6 py-2 rounded-full font-medium transition-colors duration-200 ${
                 activeFilter === filter
@@ -60,21 +33,15 @@ export default function AllDestinations() {
               }`}
             >
               {filter.charAt(0).toUpperCase() + filter.slice(1)}
-            </motion.button>
+            </button>
           ))}
         </div>
 
         {/* Destinations Grid */}
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredDestinations.map((destination) => (
-            <motion.div
+            <div
               key={destination.name}
-              variants={itemVariants}
               className={`bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 ${
                 destination.category === 'highlight' ? 'ring-2 ring-blue-500' : ''
               }`}
@@ -134,18 +101,9 @@ export default function AllDestinations() {
                   </div>
                 </Link>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
-
-        {/* Back to Home */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="mt-16 text-center"
-        >
-        </motion.div>
+        </div>
       </div>
     </div>
   );

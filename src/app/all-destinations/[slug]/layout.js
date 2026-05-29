@@ -10,12 +10,13 @@ export default function Layout({ children }) {
   return children;
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://extransportservice.com/';
-  const dest = destinations.find((d) => toSlug(d.name) === params.slug);
+  const dest = destinations.find((d) => toSlug(d.name) === resolvedParams.slug);
   const title = dest ? `${dest.name} | Excellent Transport Service` : `Destination | Excellent Transport Service`;
   const description = dest ? dest.description : 'Discover top Bali destinations with comfortable private transport.';
-  const canonical = `${site}/all-destinations/${params.slug}`;
+  const canonical = `${site}/all-destinations/${resolvedParams.slug}`;
 
   return {
     title,

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -57,33 +56,18 @@ export default function PopularDestinations() {
     <section id="destinations" className="py-20 bg-white bg-gradient-to-b from-white to-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl font-bold text-slate-800 mb-4"
-          >
+          <h2 className="text-4xl font-bold text-slate-800 mb-4">
             Popular Destinations
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-slate-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             Discover the most beautiful and iconic places in Bali that you shouldn&apos;t miss.
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {destinations.map((destination, index) => (
-            <motion.div
+          {destinations.map((destination) => (
+            <div
               key={destination.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
             >
               <div className="relative h-64">
@@ -110,25 +94,19 @@ export default function PopularDestinations() {
                   </ul>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* See More Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-12 text-center"
-        >
-          <Link 
-            href="/all-destinations" 
+        <div className="mt-12 text-center">
+          <Link
+            href="/all-destinations"
             className="inline-block bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-200"
           >
             See More Destinations
           </Link>
-        </motion.div>
+        </div>
 
       </div>
     </section>

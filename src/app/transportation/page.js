@@ -1,18 +1,13 @@
 'use client'
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { getTransportationByCategory } from "@/app/data/transportationData";
 
 export default function Transportation() {
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [filteredVehicles, setFilteredVehicles] = useState([]);
-  
-  // Use the imported function to get transportation data
-  useEffect(() => {
-    const vehicles = getTransportationByCategory(selectedCategory);
-    setFilteredVehicles(vehicles);
-  }, [selectedCategory]);
+
+  // Compute filtered vehicles directly (no useEffect needed)
+  const filteredVehicles = getTransportationByCategory(selectedCategory);
 
   const categories = [
     { id: "all", name: "All Vehicles" },
@@ -22,7 +17,7 @@ export default function Transportation() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-slate-200 flex flex-col">
-      
+
       {/* Hero Section */}
       <section className="relative h-[50vh] flex items-center justify-center">
         <div className="absolute inset-0 z-0">
@@ -35,22 +30,12 @@ export default function Transportation() {
           />
         </div>
         <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8">
-          <motion.h1
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4"
-          >
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
             Our Transportation Fleet
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-xl text-white max-w-2xl mx-auto"
-          >
+          </h1>
+          <p className="text-xl text-white max-w-2xl mx-auto">
             Safe, comfortable, and reliable vehicles for your Bali journey
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -59,23 +44,12 @@ export default function Transportation() {
         <div className="max-w-7xl mx-auto">
           {/* Introduction */}
           <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl font-bold text-slate-800 mb-4"
-            >
+            <h2 className="text-3xl font-bold text-slate-800 mb-4">
               Choose Your Perfect Ride
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-lg text-slate-600 max-w-3xl mx-auto"
-            >
+            </h2>
+            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
               We offer a variety of well-maintained vehicles to suit your needs, whether you&apos;re traveling solo, with family, or in a large group. All our vehicles come with professional drivers, air conditioning, and complimentary bottled water.
-            </motion.p>
+            </p>
           </div>
 
           {/* Category Filter */}
@@ -97,13 +71,9 @@ export default function Transportation() {
 
           {/* Vehicles Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredVehicles.map((vehicle, index) => (
-              <motion.div
+            {filteredVehicles.map((vehicle) => (
+              <div
                 key={vehicle.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <div className="relative h-64">
@@ -128,7 +98,7 @@ export default function Transportation() {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -138,11 +108,7 @@ export default function Transportation() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-blue-50">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <h2 className="text-3xl font-bold text-slate-800 mb-6">Why Choose Our Transportation Service?</h2>
               <ul className="space-y-4">
                 <li className="flex items-start">
@@ -173,13 +139,8 @@ export default function Transportation() {
                   </div>
                 </li>
               </ul>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-white p-8 rounded-2xl shadow-lg"
-            >
+            </div>
+            <div className="bg-white p-8 rounded-2xl shadow-lg">
               <h3 className="text-2xl font-bold text-slate-800 mb-6">How to Book</h3>
               <div className="space-y-6">
                 <div className="flex items-start">
@@ -212,8 +173,8 @@ export default function Transportation() {
                 </div>
               </div>
               <div className="mt-6 flex justify-center space-x-4">
-                <a 
-                  href="tel:+62895421657803" 
+                <a
+                  href="tel:+62895421657803"
                   className="inline-flex items-center bg-teal-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-teal-700 transition-colors duration-200"
                 >
                   <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -221,8 +182,10 @@ export default function Transportation() {
                   </svg>
                   Call Us
                 </a>
-                <a 
-                  href="https://wa.me/62895421657803" 
+                <a
+                  href="https://wa.me/62895421657803"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center bg-green-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-green-600 transition-colors duration-200"
                 >
                   <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
@@ -231,7 +194,7 @@ export default function Transportation() {
                   WhatsApp
                 </a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -240,45 +203,23 @@ export default function Transportation() {
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl font-bold text-slate-800 mb-4"
-            >
+            <h2 className="text-3xl font-bold text-slate-800 mb-4">
               Frequently Asked Questions
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-lg text-slate-600"
-            >
+            </h2>
+            <p className="text-lg text-slate-600">
               Everything you need to know about our transportation services
-            </motion.p>
+            </p>
           </div>
 
           <div className="space-y-4">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-xl p-6 shadow-md"
-            >
+            <div className="bg-white rounded-xl p-6 shadow-md">
               <h3 className="text-xl font-semibold text-slate-800 mb-2">Do your rates include fuel and driver?</h3>
               <p className="text-slate-600">Yes, all our transportation rates include a professional driver, fuel, and vehicle insurance. There are no hidden costs.</p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="bg-white rounded-xl p-6 shadow-md"
-            >
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-md">
               <h3 className="text-xl font-semibold text-slate-800 mb-2">Can I book a vehicle for multiple days?</h3>
               <p className="text-slate-600">Absolutely! We offer special rates for multi-day bookings. Please contact us for a customized quote.</p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

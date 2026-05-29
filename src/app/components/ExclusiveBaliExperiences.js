@@ -1,44 +1,27 @@
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { highlightedActivities } from "../data/activitiesData";
-import { useCurrency, CURRENCIES } from "../context/CurrencyContext";
+import PriceDisplay from "./PriceDisplay";
 
 export default function ExclusiveBaliExperiences() {
-  const { currency, convertAmount, formatCurrency } = useCurrency();
 
   return (
     <section id="activities" className="py-20 bg-gradient-to-b from-white to-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl font-bold text-slate-800 mb-4"
-          >
+          <h2 className="text-4xl font-bold text-slate-800 mb-4">
             Exclusive Bali Experiences
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-slate-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             Discover unforgettable activities that will make your Bali trip truly special.
-          </motion.p>
+          </p>
         </div>
 
         {/* Activities Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {highlightedActivities.map((activity, index) => (
-            <motion.div
+          {highlightedActivities.map((activity) => (
+            <div
               key={activity.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col h-full group"
             >
               <Link href={`/all-activities/${activity.slug}`} className="block relative h-64 overflow-hidden">
@@ -61,7 +44,7 @@ export default function ExclusiveBaliExperiences() {
                 <p className="text-slate-600">{activity.description}</p>
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-0 mt-4">
                   <span className="text-xl sm:text-2xl font-bold text-slate-700">
-                    From {formatCurrency(convertAmount(activity.price || 0, CURRENCIES.IDR, currency), currency)}
+                    <PriceDisplay basePrice={activity.price || 0} />
                   </span>
                   <span className="text-xs text-gray-500 self-end mb-1">per person</span>
                   <Link
@@ -73,25 +56,19 @@ export default function ExclusiveBaliExperiences() {
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* See More Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-12 text-center"
-        >
+        <div className="mt-12 text-center">
           <Link
             href="/all-activities"
             className="inline-block bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-200"
           >
             See All Activities
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

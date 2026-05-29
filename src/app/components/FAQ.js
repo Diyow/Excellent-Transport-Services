@@ -1,5 +1,4 @@
 'use client'
-import { motion } from "framer-motion";
 import { useState } from "react";
 
 export default function FAQ() {
@@ -36,33 +35,18 @@ export default function FAQ() {
     <section id="faq" className="py-20 bg-gradient-to-b from-blue-100 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl font-bold text-slate-800 mb-4"
-          >
+          <h2 className="text-4xl font-bold text-slate-800 mb-4">
             Frequently Asked Questions
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg text-slate-600 max-w-2xl mx-auto"
-          >
+          </h2>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
             Find answers to common questions about traveling to Bali.
-          </motion.p>
+          </p>
         </div>
 
         <div className="max-w-3xl mx-auto">
           {faqs.map((faq, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
               className="mb-4"
             >
               <button
@@ -88,29 +72,17 @@ export default function FAQ() {
                   </svg>
                 </div>
                 {openIndex === index && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="mt-4 text-slate-500"
-                  >
+                  <div className="mt-4 text-slate-500">
                     {faq.answer}
-                  </motion.div>
+                  </div>
                 )}
               </button>
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* Contact CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-16 text-center"
-        >
+        <div className="mt-16 text-center">
           <h3 className="text-2xl font-bold text-slate-800 mb-4">Still have questions?</h3>
           <p className="text-slate-600 mb-6">We&apos;re here to help! Contact us for more information.</p>
           <a
@@ -119,8 +91,8 @@ export default function FAQ() {
           >
             Contact Us
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
-} 
+}

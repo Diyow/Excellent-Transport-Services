@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+
+import { useState } from 'react';
 import { useParams } from 'next/navigation';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getPackageBySlug, getRelatedPackages } from '../../data/packagesData';
@@ -11,38 +11,16 @@ import { useCurrency, CURRENCIES } from '../../context/CurrencyContext';
 
 export default function PackageDetail() {
   const params = useParams();
-  const [packageData, setPackageData] = useState(null);
-  const [relatedPackages, setRelatedPackages] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const packageData = params.slug ? getPackageBySlug(params.slug) : null;
+  const relatedPackages = packageData ? getRelatedPackages(params.slug) : [];
+  const allTransportationOptions = getTransportationByCategory('all');
+
   const [selectedTransportation, setSelectedTransportation] = useState('');
-  const [adjustedPrice, setAdjustedPrice] = useState(0);
-  const [transportationOptions, setTransportationOptions] = useState([]);
   const { currency, convertAmount, formatCurrency } = useCurrency();
 
-  useEffect(() => {
-    if (params.slug) {
-      const foundPackage = getPackageBySlug(params.slug);
-      setPackageData(foundPackage);
-      
-      if (foundPackage) {
-        setRelatedPackages(getRelatedPackages(params.slug));
-        setAdjustedPrice(Number(foundPackage.basePriceIDR || 0)); // Initialize with numeric base price (IDR)
-        
-        // Get transportation options
-        setTransportationOptions(getTransportationByCategory('all'));
-      }
-      
-      setLoading(false);
-    }
-  }, [params.slug]);
-
-  // Update price when transportation selection changes
-  useEffect(() => {
-    if (packageData) {
-      const newPrice = calculateAdjustedPrice(Number(packageData.basePriceIDR || 0), selectedTransportation);
-      setAdjustedPrice(newPrice);
-    }
-  }, [selectedTransportation, packageData]);
+  // Compute adjusted price directly
+  const adjustedPrice = packageData ? calculateAdjustedPrice(Number(packageData.basePriceIDR || 0), selectedTransportation) : 0;
+  const transportationOptions = allTransportationOptions;
 
   // Handle WhatsApp booking
   const handleBookNow = () => {
@@ -59,13 +37,7 @@ export default function PackageDetail() {
     window.open(whatsappUrl, '_blank');
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-100">
-        <div className="animate-pulse text-slate-700 text-xl">Loading...</div>
-      </div>
-    );
-  }
+
 
   if (!packageData) {
     return (
@@ -133,20 +105,11 @@ export default function PackageDetail() {
           </div>
           
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-3xl sm:text-5xl font-bold text-white mb-2 sm:mb-4"
-            >
+            <h1 className="text-3xl sm:text-5xl font-bold text-white mb-2 sm:mb-4">
               {packageData.name}
-            </motion.h1>
+            </h1>
             
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="flex flex-wrap items-center gap-4 text-white"
-            >
+            <div className="flex flex-wrap items-center gap-4 text-white">
               <div className="flex items-center gap-2">
                 <svg className="w-5 h-5" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
                   <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -171,7 +134,7 @@ export default function PackageDetail() {
                   On Hold
                 </span>
               )}
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -179,12 +142,7 @@ export default function PackageDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-12">
           {/* Main Content */}
           <div className="lg:col-span-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-8"
-            >
+            <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4">About This Tour</h2>
               <p className="text-slate-700 mb-6">{packageData.description}</p>
               
@@ -201,14 +159,9 @@ export default function PackageDetail() {
                   </ul>
                 </div>
               )}
-            </motion.div>
+            </div>
             
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="bg-white rounded-2xl shadow-lg p-6 sm:p-8"
-            >
+            <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4">What to Expect</h2>
               <div className="space-y-4">
                 <div>
@@ -253,17 +206,12 @@ export default function PackageDetail() {
                   </ul>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
           
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 sticky top-8"
-            >
+            <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 sticky top-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-6">Book This Tour</h2>
               
               {/* Transportation Selection */}
@@ -369,7 +317,7 @@ export default function PackageDetail() {
                   Ask a question
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
         
@@ -380,11 +328,8 @@ export default function PackageDetail() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {relatedPackages
               .map((pkg, idx) => (
-                <motion.div
+                <div
                   key={pkg.name}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1, duration: 0.5 }}
                   className={`bg-white rounded-2xl shadow-lg overflow-hidden group h-full flex flex-col ${pkg.status === 'on hold' ? 'opacity-70' : ''}`}
                 >
                   <Link href={`/all-packages/${pkg.slug}`} className="block h-48 w-full relative">
@@ -418,7 +363,7 @@ export default function PackageDetail() {
                       </Link>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
           </div>
           

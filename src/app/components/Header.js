@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
 import { useCurrency, CURRENCIES } from "../context/CurrencyContext";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -149,14 +149,8 @@ export default function Header() {
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white"
-          >
+      {isMobileMenuOpen && (
+          <div className="md:hidden bg-white">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navItems.map((item) => (
                 <a
@@ -202,9 +196,8 @@ export default function Header() {
                 Consult on WhatsApp
               </button>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 }

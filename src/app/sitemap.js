@@ -1,3 +1,5 @@
+export const dynamic = 'force-static';
+
 import { tourPackages } from './data/packagesData';
 import { activities } from './data/activitiesData';
 import { destinations } from './data/destinationsData';

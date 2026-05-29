@@ -1,5 +1,3 @@
-'use client'
-
 // Export the transportation data to be used across components
 export const transportationOptions = [
   {

@@ -1,7 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -10,35 +8,13 @@ import { useCurrency, CURRENCIES } from '../../context/CurrencyContext';
 
 export default function ActivityDetail() {
   const { currency, convertAmount, formatCurrency } = useCurrency();
-  const [activityData, setActivityData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [relatedActivities, setRelatedActivities] = useState([]);
   const params = useParams();
 
-  useEffect(() => {
-    if (params.slug) {
-      const activity = getActivityBySlug(params.slug);
-      if (activity) {
-        setActivityData(activity);
-        setRelatedActivities(getRelatedActivities(params.slug, activity.category));
-        setLoading(false);
-      } else {
-        setError(true);
-        setLoading(false);
-      }
-    }
-  }, [params.slug]);
+  // Compute data directly (no useEffect needed)
+  const activityData = params.slug ? getActivityBySlug(params.slug) : null;
+  const relatedActivities = activityData ? getRelatedActivities(params.slug, activityData.category) : [];
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
-        <div className="animate-pulse text-slate-700 text-xl">Loading...</div>
-      </div>
-    );
-  }
-
-  if (error || !activityData) {
+  if (!activityData) {
     return (
       <div className="min-h-screen py-20 bg-gradient-to-br from-blue-50 to-blue-100">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -101,20 +77,10 @@ export default function ActivityDetail() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent group-hover:scale-105 transition-transform duration-700" />
           
           <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-10 text-white">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="text-3xl sm:text-5xl font-bold mb-4"
-            >
+            <h1 className="text-3xl sm:text-5xl font-bold mb-4">
               {activityData.name}
-            </motion.h1>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="flex flex-wrap gap-4 items-center text-sm sm:text-base"
-            >
+            </h1>
+            <div className="flex flex-wrap gap-4 items-center text-sm sm:text-base">
               {activityData.duration && (
                 <div className="flex items-center">
                   <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -150,7 +116,7 @@ export default function ActivityDetail() {
                   </span>
                 </div>
               )}
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>
@@ -160,12 +126,7 @@ export default function ActivityDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           {/* Main Content */}
           <div className="lg:col-span-2">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-8"
-            >
+            <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 mb-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4">About This Activity</h2>
               <p className="text-slate-700 mb-6">{activityData.longDescription || activityData.description}</p>
               
@@ -182,14 +143,9 @@ export default function ActivityDetail() {
                   </ul>
                 </div>
               )}
-            </motion.div>
+            </div>
 
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="bg-white rounded-2xl shadow-lg p-6 sm:p-8"
-            >
+            <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
               <h2 className="text-2xl font-bold text-slate-800 mb-4">What to Expect</h2>
               
               {activityData.inclusions && activityData.inclusions.length > 0 && (
@@ -207,17 +163,12 @@ export default function ActivityDetail() {
                   </ul>
                 </div>
               )}
-            </motion.div>
+            </div>
           </div>
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="bg-white rounded-2xl shadow-lg p-6 sticky top-24"
-            >
+            <div className="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
               <h2 className="text-2xl font-bold text-slate-800 mb-6">Book This Activity</h2>
               
               <div className="flex justify-between items-center mb-6 pb-6 border-b border-gray-200">
@@ -250,7 +201,7 @@ export default function ActivityDetail() {
                   Have questions about this activity? Contact us for more information.
                 </p>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -261,11 +212,8 @@ export default function ActivityDetail() {
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {relatedActivities.map((activity, index) => (
-                <motion.div
+                <div
                   key={activity.slug}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * index, duration: 0.5 }}
                   className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col h-full group"
                 >
                   <Link href={`/all-activities/${activity.slug}`} className="block relative h-48 overflow-hidden">
@@ -290,7 +238,7 @@ export default function ActivityDetail() {
                       View details →
                     </Link>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
