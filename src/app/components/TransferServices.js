@@ -33,7 +33,7 @@ export default function TransferServices() {
     { destination: "Padangbai", oneWay: 649000, return: 1199000 },
     { destination: "Lovina", oneWay: 849000, return: 1599900 },
     { destination: "Pemuteran", oneWay: 999000, return: 1899000 },
-    { destination: "Gilimanuk", oneWay: 1199000, return: 2299000 }, 
+    { destination: "Gilimanuk", oneWay: 1199000, return: 2299000 },
     { destination: "Tulamben", oneWay: 1199000, return: 2299900 },
     { destination: "Amed", oneWay: 1199000, return: 2299000 },
   ];

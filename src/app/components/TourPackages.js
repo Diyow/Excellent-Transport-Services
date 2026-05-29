@@ -86,11 +86,11 @@ export default function TourPackages() {
                 <p className="text-slate-600 mb-4 text-sm sm:text-base">{pkg.description}</p>
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-0 mt-auto">
                   <span className="text-xl sm:text-2xl font-bold text-slate-700">
-                    From {formatCurrency(convertAmount(pkg.basePriceIDR || parseInt((pkg.price||'').replace(/[^0-9]/g,''))||0, CURRENCIES.IDR, currency), currency)}
+                    From {formatCurrency(convertAmount(pkg.basePriceIDR || parseInt((pkg.price || '').replace(/[^0-9]/g, '')) || 0, CURRENCIES.IDR, currency), currency)}
                   </span>
                   <span className="text-xs text-gray-500 self-end mb-1">per package</span>
-                  <Link 
-                    href={`/all-packages/${pkg.slug}`} 
+                  <Link
+                    href={`/all-packages/${pkg.slug}`}
                     className="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors duration-200 w-full sm:w-auto text-center"
                     aria-label={`View details for ${pkg.name}`}
                   >
@@ -103,8 +103,8 @@ export default function TourPackages() {
         </div>
 
         <div className="text-center mt-10 sm:mt-12">
-          <Link 
-            href="/all-packages" 
+          <Link
+            href="/all-packages"
             className="inline-block bg-blue-500 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-full text-base sm:text-lg font-medium hover:bg-blue-700 transition-colors duration-200 shadow-md hover:shadow-lg"
             aria-label="View all tour packages"
           >

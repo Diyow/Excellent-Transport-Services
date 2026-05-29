@@ -6,7 +6,7 @@ import { useCurrency, CURRENCIES } from "../context/CurrencyContext";
 
 export default function ExclusiveBaliExperiences() {
   const { currency, convertAmount, formatCurrency } = useCurrency();
-  
+
   return (
     <section id="activities" className="py-20 bg-gradient-to-b from-white to-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -64,8 +64,8 @@ export default function ExclusiveBaliExperiences() {
                     From {formatCurrency(convertAmount(activity.price || 0, CURRENCIES.IDR, currency), currency)}
                   </span>
                   <span className="text-xs text-gray-500 self-end mb-1">per person</span>
-                  <Link 
-                    href={`/all-activities/${activity.slug}`} 
+                  <Link
+                    href={`/all-activities/${activity.slug}`}
                     className="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors duration-200 w-full sm:w-auto text-center"
                     aria-label={`View details for ${activity.name}`}
                   >
@@ -85,8 +85,8 @@ export default function ExclusiveBaliExperiences() {
           transition={{ delay: 0.4 }}
           className="mt-12 text-center"
         >
-          <Link 
-            href="/all-activities" 
+          <Link
+            href="/all-activities"
             className="inline-block bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors duration-200"
           >
             See All Activities

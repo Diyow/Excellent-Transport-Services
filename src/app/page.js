@@ -16,7 +16,7 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-teal-100 flex flex-col">
       <Hero />
       <TourPackages />
-      <TestimonyGallery/>
+      <TestimonyGallery />
       <WhyChooseUs />
       <FastBoat />
       <TransferServices />
