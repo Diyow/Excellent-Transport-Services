@@ -1,9 +1,12 @@
 'use client'
-import { useState } from "react";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(null);
-
   const faqs = [
     {
       question: "What is the best time to visit Bali?",
@@ -44,41 +47,22 @@ export default function FAQ() {
         </div>
 
         <div className="max-w-3xl mx-auto">
-          {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className="mb-4"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full text-left p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+          <Accordion type="single" className="w-full flex flex-col gap-4">
+            {faqs.map((faq, index) => (
+              <AccordionItem
+                key={index}
+                value={`item-${index}`}
+                className="border-none bg-white rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 px-6 py-2"
               >
-                <div className="flex justify-between items-center">
-                  <h3 className="text-lg font-semibold text-slate-800">{faq.question}</h3>
-                  <svg
-                    className={`w-6 h-6 text-blue-500 transform transition-transform duration-300 ${
-                      openIndex === index ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </div>
-                {openIndex === index && (
-                  <div className="mt-4 text-slate-500">
-                    {faq.answer}
-                  </div>
-                )}
-              </button>
-            </div>
-          ))}
+                <AccordionTrigger className="w-full text-left text-lg font-semibold text-slate-800 py-4 hover:no-underline [&_svg]:text-blue-500 [&_svg]:size-5">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-slate-600 text-base leading-relaxed pt-0 pb-4">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
 
         {/* Contact CTA */}
